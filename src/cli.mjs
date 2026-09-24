@@ -1,0 +1,3 @@
+const DEFAULT_KEYS = ['password','token','secret','authorization','cookie'];
+export function redact(value, keys = DEFAULT_KEYS, replacement = '[REDACTED]') { const set = new Set(keys.map((key) => key.toLowerCase())); if (Array.isArray(value)) return value.map((item) => redact(item, keys, replacement)); if (!value || typeof value !== 'object') return value; return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, set.has(key.toLowerCase()) ? replacement : redact(child, keys, replacement)])); }
+if (import.meta.url === `file://${process.argv[1]}`) { const fs = await import('node:fs/promises'); const input = JSON.parse(await fs.readFile(process.argv[2] ?? 0, 'utf8')); process.stdout.write(JSON.stringify(redact(input), null, 2) + '\n'); }
